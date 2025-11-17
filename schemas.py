@@ -38,6 +38,17 @@ class Product(BaseModel):
     category: str = Field(..., description="Product category")
     in_stock: bool = Field(True, description="Whether product is in stock")
 
+class Order(BaseModel):
+    """
+    Orders collection schema
+    Collection name: "order" (lowercase of class name)
+    """
+    product_id: str = Field(..., description="Reference to product _id as string")
+    user_id: Optional[str] = Field(None, description="Reference to user _id as string")
+    quantity: int = Field(1, ge=1, description="Number of units")
+    total_price: float = Field(..., ge=0, description="Total order price")
+    status: str = Field("paid", description="Order status: created/paid/shipped/completed/refunded")
+
 # Add your own schemas here:
 # --------------------------------------------------
 
